@@ -1526,6 +1526,9 @@
         filter: grayscale(1);
         opacity: 0.5;
       }
+      .bus-note.station {
+        color: var(--gold-light);
+      }
       .bus-note {
         margin-top: 4px;
         font-family: "Manjari", sans-serif;
@@ -3289,7 +3292,7 @@
         },
         { time: "8:45 AM", name: "SRIYA", route: "പൊയിനാച്ചി - കാസർഗോഡ്", dest: "kasaragod" },
         { time: "8:45 AM", name: "SRIYA", route: "മാലക്കല്ല് - കാഞ്ഞങ്ങാട്", dest: "kanhangad" },
-        { time: "8:48 AM", name: "MOOKAMBIKA", route: "ബോവിക്കാനം -കാസർഗോഡ്", dest: "kasaragod" },
+        { time: "8:48 AM", name: "FATHEES", route: "ബോവിക്കാനം -കാസർഗോഡ്", dest: "kasaragod", station: true },
         { time: "9:05 AM", name: "MOOKAMBIKA", route: "പൊയിനാച്ചി -കാസർഗോഡ്", dest: "kasaragod" },
         { time: "9:20 AM", name: "SREE KRISHNA", route: "പൊയിനാച്ചി -കാസർഗോഡ്", dest: "kasaragod" },
         { time: "9:30 AM", name: "AKSHAYA", route: "പൊയിനാച്ചി- കാസർഗോഡ്", dest: "kasaragod" },
@@ -3361,7 +3364,7 @@
         },
         { time: "3:15 PM", name: "MOOKAMBIKA", route: "പൊയിനാച്ചി -കാസർഗോഡ്", dest: "kasaragod" },
         { time: "3:30 PM", name: "AKSHAYA", route: "പൊയിനാച്ചി-കാസർഗോഡ്", dest: "kasaragod" },
-        { time: "3:35 PM", name: "MOOKAMBIKA", route: "ബോവിക്കാനം -കാസർഗോഡ്", dest: "kasaragod" },
+        { time: "3:35 PM", name: "FATHEES", route: "ബോവിക്കാനം -കാസർഗോഡ്", dest: "kasaragod", station: true },
         { time: "3:40 PM", name: "AKSHAYA", route: "ചുള്ളിക്കര - കാഞ്ഞങ്ങാട്", dest: "kanhangad" },
         { time: "3:45 PM", name: "VIGNESWARA", route: "പൊയിനാച്ചി-കാസർഗോഡ്", dest: "kasaragod" },
         {
@@ -3431,7 +3434,7 @@
         { time: "8:15 AM", name: "GUROOJI", route: "സുള്യ", dest: "sullia" },
         { time: "8:30 AM", name: "SRIYA", route: "പൊയിനാച്ചി", dest: "kasaragod" },
         { time: "8:35 AM", name: "SRIYA", route: "മാലക്കല്ല്", dest: "kanhangad" },
-        { time: "8:40 AM", name: "MOOKAMBIKA", route: "ബോവിക്കാനം", dest: "kasaragod" },
+        { time: "8:40 AM", name: "FATHEES", route: "ബോവിക്കാനം", dest: "kasaragod", station: true },
         { time: "8:45 AM", name: "DIVYARAJ", route: "ബളാംതോട്", dest: "panathur" },
         { time: "8:50 AM", name: "MOOKAMBIKA", route: "പൊയിനാച്ചി", dest: "kasaragod" },
         { time: "9:05 AM", name: "SREEKRISHNA", route: "പൊയിനാച്ചി", dest: "kasaragod" },
@@ -3503,7 +3506,7 @@
         { time: "3:15 PM", name: "GUROOJI", route: "സുള്യ", dest: "sullia" },
         { time: "3:20 PM", name: "AKSHAYA", route: "പൊയിനാച്ചി", dest: "kasaragod" },
         { time: "3:20 PM", name: "SAHAL", route: "കോളിച്ചാൽ - വെള്ളരിക്കുണ്ട്", dest: "others" },
-        { time: "3:25 PM", name: "MOOKAMBIKA", route: "ബോവിക്കാനം", dest: "kasaragod" },
+        { time: "3:25 PM", name: "FATHEES", route: "ബോവിക്കാനം", dest: "kasaragod", station: true },
         { time: "3:30 PM", name: "AKSHAYA", route: "കുറ്റിക്കോൽ - ചുള്ളിക്കര", dest: "kanhangad" },
         { time: "3:35 PM", name: "VIGNESWARA", route: "പൊയിനാച്ചി", dest: "kasaragod" },
         { time: "3:50 PM", name: "SREEKRISHNA", route: "പൊയിനാച്ചി", dest: "kanhangad" },
@@ -3870,6 +3873,9 @@
             bus.route +
             "</div>" +
             (bus.unavailable ? '<div class="bus-note">നിലവിൽ ഓടുന്നില്ല</div>' : "") +
+            (bus.station
+              ? '<div class="bus-note station">🚉 റെയിൽവേ സ്റ്റേഷൻ വഴി പോകും</div>'
+              : "") +
             "</div>" +
             '<span class="route-tag">' +
             tag +
